@@ -1,0 +1,97 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  color     String   @default("#0ea5e9")
+  icon      String   @default("🍶")
+  products  Product[]
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  brand         String?
+  sku           String?   @unique
+  barcode       String?
+  unit          String    @default("bottle") // bottle, liter, kg, piece
+  bottleVolumeMl Int?     // e.g. 700 for 700ml bottle
+  categoryId    String
+  category      Category  @relation(fields: [categoryId], references: [id])
+  imageUrl      String?
+  minStock      Float     @default(0)
+  costPrice     Float?    // purchase price per unit
+  salePrice     Float?    // selling price
+  supplier      String?
+  notes         String?
+  isActive      Boolean   @default(true)
+  stockEntries  StockEntry[]
+  orderItems    OrderItem[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model StockEntry {
+  id              String    @id @default(cuid())
+  productId       String
+  product         Product   @relation(fields: [productId], references: [id])
+  inventoryId     String
+  inventory       Inventory @relation(fields: [inventoryId], references: [id])
+  quantity        Float     // actual measured quantity (in units)
+  fillLevel       Float?    // 0.0 - 1.0 (for bottle scan feature)
+  fillLevelMethod String?   // "manual" | "photo_ai" | "photo_threshold"
+  photoUrl        String?   // path to photo used for AI fill detection
+  thresholdValue  Int?      // threshold used if photo method
+  notes           String?
+  createdAt       DateTime  @default(now())
+}
+
+model Inventory {
+  id          String       @id @default(cuid())
+  name        String
+  date        DateTime     @default(now())
+  status      String       @default("draft") // draft | completed
+  notes       String?
+  entries     StockEntry[]
+  createdAt   DateTime     @default(now())
+  completedAt DateTime?
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  supplier    String?
+  status      String      @default("draft") // draft | sent | received | cancelled
+  notes       String?
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  sentAt      DateTime?
+  receivedAt  DateTime?
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+  quantity    Float
+  unitPrice   Float?
+  createdAt   DateTime @default(now())
+}
+
+model Settings {
+  id        String   @id @default("singleton")
+  hotelName String   @default("My Hotel Bar")
+  currency  String   @default("EUR")
+  timezone  String   @default("Europe/Vienna")
+  updatedAt DateTime @updatedAt
+}

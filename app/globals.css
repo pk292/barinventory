@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-inter: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* Card style */
+.card {
+  @apply bg-gray-900 border border-gray-800 rounded-xl p-6;
+}
+
+/* Stat card */
+.stat-card {
+  @apply bg-gray-900 border border-gray-800 rounded-xl p-5 flex flex-col gap-1;
+}
+
+/* Table */
+.data-table {
+  @apply w-full text-sm;
+}
+.data-table th {
+  @apply text-left text-xs font-medium text-gray-500 uppercase tracking-wider pb-3 border-b border-gray-800;
+}
+.data-table td {
+  @apply py-3 border-b border-gray-800/50 text-gray-300;
+}
+.data-table tr:last-child td {
+  @apply border-0;
+}
+
+/* Fill level bar */
+.fill-bar {
+  @apply h-2 rounded-full bg-gray-800 overflow-hidden;
+}
+.fill-bar-inner {
+  @apply h-full rounded-full transition-all duration-300;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-sky-600 hover:bg-sky-500 text-white font-medium px-4 py-2 rounded-lg transition-colors text-sm;
+}
+.btn-secondary {
+  @apply bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium px-4 py-2 rounded-lg transition-colors text-sm border border-gray-700;
+}
+.btn-danger {
+  @apply bg-red-900/50 hover:bg-red-800/50 text-red-400 font-medium px-4 py-2 rounded-lg transition-colors text-sm border border-red-900;
+}
+
+/* Input */
+.input {
+  @apply bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-gray-600 w-full;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeIn 0.3s ease forwards;
+}
